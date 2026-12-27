@@ -60,6 +60,14 @@ NAP = {
     "company_no": "15050136",
 }
 
+# Opening hours: one setting read by the footer and the LocalBusiness structured data.
+HOURS = {
+    "days": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+    "opens": "07:00",
+    "closes": "22:00",
+    "label": "Mon–Sun 07:00–22:00",
+}
+
 FAQS = [
     (
         "cost",
@@ -491,9 +499,9 @@ def local_business_schema() -> dict:
         "openingHoursSpecification": [
             {
                 "@type": "OpeningHoursSpecification",
-                "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
-                "opens": "07:00",
-                "closes": "18:00",
+                "dayOfWeek": HOURS["days"],
+                "opens": HOURS["opens"],
+                "closes": HOURS["closes"],
             }
         ],
         "sameAs": [
@@ -863,7 +871,7 @@ def footer() -> str:
       <p><a href="mailto:{NAP["email"]}">{NAP["email"]}</a></p>
       <p>{NAP["address"]}</p>
       <p>Company No: {NAP["company_no"]}</p>
-      <p style="margin-top:0.5rem; font-size:0.85rem;">Mon–Fri 07:00–18:00</p>
+      <p style="margin-top:0.5rem; font-size:0.85rem;">{HOURS["label"]}</p>
     </section>
   </div>
   <div class="container footer-bottom">
@@ -4326,11 +4334,11 @@ TESTIMONIALS = [
 # "Google"} — until then, scripts/check_testimonials.py treats ANY rating
 # or review-count claim found anywhere on the site as unsupported and fails
 # the build.
-# Confirmed from the live Google Business Profile panel (5.0, 31 Google reviews,
+# Confirmed from the live Google Business Profile panel (5.0, 33 Google reviews,
 # supplied by the business, Oct 2026). Shown as plain text only — deliberately no
 # schema.org AggregateRating (self-serving reviews aren't eligible for rich results).
 # Update the count here if it changes.
-APPROVED_RATING: dict | None = {"ratingValue": "5.0", "reviewCount": "31", "source": "Google"}
+APPROVED_RATING: dict | None = {"ratingValue": "5.0", "reviewCount": "33", "source": "Google"}
 
 
 def _testimonial_card(t: dict) -> str:
@@ -5905,7 +5913,7 @@ def generate_pages() -> None:
         "index.html",
         render_page(
             title="Scaffolding Company in Rayleigh & Essex | Axis Scaffolding",
-            desc="Rayleigh-based, CISRS-qualified scaffolders for homes, roofers and commercial sites across South Essex. 5.0 from 31 Google reviews. Free quotes: 01702 820468.",
+            desc=f"Rayleigh-based, CISRS-qualified scaffolders for homes, roofers and commercial sites across South Essex. 5.0 from {APPROVED_RATING['reviewCount']} Google reviews. Free quotes: 01702 820468.",
             path="/",
             body=homepage(),
             include_faq_schema=True,
@@ -6528,7 +6536,7 @@ def generate_pages() -> None:
         ("5. Is the quote itemised and in writing?", "It should state the scaffold, hire period, extra-week rate, and any licence cost. Ours are clear, itemised and no-obligation."),
         ("6. What happens if the job overruns?", "Ask the weekly rate for extra time before you agree. Typical extra weeks run around &pound;50&ndash;&pound;150."),
         ("7. Who dismantles it, and when?", "Dismantling should be included and scheduled with you. Ours is part of the hire."),
-        ("8. What do other customers say?", "Read recent reviews. Axis has 5.0 from 31 Google reviews, which you can read on our Google profile."),
+        ("8. What do other customers say?", f"Read recent reviews. Axis has {APPROVED_RATING['ratingValue']} from {APPROVED_RATING['reviewCount']} Google reviews, which you can read on our Google profile."),
     ])}""",
         f"""<h2>Why Local Matters</h2>
     <p>A scaffolder based nearby can respond quickly, knows local access and parking, and is easier to reach if something changes mid-job. We are based in Rayleigh and aim to respond to quote requests within one working day.</p>
